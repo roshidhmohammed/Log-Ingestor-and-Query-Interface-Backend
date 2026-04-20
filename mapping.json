@@ -1,0 +1,18 @@
+{
+  "mappings": {
+    "properties": {
+      "level": { "type": "keyword" },
+      "message": { "type": "text" },
+      "resourceId": { "type": "keyword" },
+      "timestamp": { "type": "date" },
+      "traceId": { "type": "keyword" },
+      "spanId": { "type": "keyword" },
+      "commit": { "type": "keyword" },
+      "metadata": {
+        "properties": {
+          "parentResourceId": { "type": "keyword" }
+        }
+      }
+    }
+  }
+}
