@@ -27,7 +27,7 @@ io.on("connection", (socket) => {
   });
 });
 
-// FIX your root route (don’t override everything)
+// testing
 app.get("/", (req, res) => {
   res.send("Welcome to the Log Management System API");
 });

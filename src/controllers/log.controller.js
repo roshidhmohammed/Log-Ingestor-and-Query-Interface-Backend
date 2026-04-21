@@ -1,4 +1,7 @@
-const { getAllLogsService } = require("../services/log.service.js");
+const {
+  getAllLogsService,
+  getLogsMetricsService,
+} = require("../services/log.service.js");
 
 const getAllLogs = async (req, res) => {
   try {
@@ -16,6 +19,17 @@ const getAllLogs = async (req, res) => {
   }
 };
 
+const getLogsMetrics = async (req, res) => {
+  try {
+    const data = await getLogsMetricsService();
+    res.json(data);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Failed to fetch metrics" });
+  }
+};
+
 module.exports = {
   getAllLogs,
+  getLogsMetrics,
 };

@@ -167,65 +167,6 @@ const searchLogsService = async (params) => {
   };
 };
 
-const getLogsMetricsService = async () => {
-  const result = await client.search({
-    index: "logs",
-    size: 0, // only aggregations
-    aggs: {
-      total_logs: {
-        value_count: {
-          field: "level",
-        },
-      },
-      levels: {
-        terms: {
-          field: "level",
-          size: 10,
-        },
-      },
-      top_service: {
-        terms: {
-          field: "resourceId",
-          size: 1,
-        },
-      },
-      error_logs: {
-        filter: {
-          term: { level: "error" },
-        },
-      },
-    },
-  });
 
-  const totalLogs = result.aggregations.total_logs.value;
 
-  const levelBuckets = result.aggregations.levels.buckets;
-
-  const levelCounts = {
-    ERROR: 0,
-    WARN: 0,
-    INFO: 0,
-    DEBUG: 0,
-    FATAL: 0,
-  };
-
-  levelBuckets.forEach((bucket) => {
-    const key = bucket.key.toUpperCase();
-    levelCounts[key] = bucket.doc_count;
-  });
-
-  const errorCount = result.aggregations.error_logs.doc_count;
-
-  const errorRate = totalLogs ? ((errorCount / totalLogs) * 100).toFixed(2) : 0;
-
-  const topService = result.aggregations.top_service.buckets[0]?.key || null;
-
-  return {
-    totalLogs,
-    errorRate: `${errorRate}%`,
-    topService,
-    levels: levelCounts,
-  };
-};
-
-module.exports = { searchLogsService, getLogsMetricsService };
+module.exports = { searchLogsService };

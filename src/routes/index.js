@@ -2,9 +2,8 @@ const express = require("express");
 const { ingestLogs } = require("../controllers/ingest.controller");
 const {
   searchLogs,
-  getLogsMetrics,
 } = require("../controllers/query.controller");
-const { getAllLogs } = require("../controllers/log.controller");
+const { getAllLogs, getLogsMetrics } = require("../controllers/log.controller");
 
 const router = express.Router();
 
